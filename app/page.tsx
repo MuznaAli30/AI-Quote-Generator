@@ -1,65 +1,53 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+
+const QUOTES = [
+  "Small steps every day compound into extraordinary outcomes. You are already further than you think.",
+  "Your next breakthrough often hides one rep, one line of code, or one honest attempt after you want to quit.",
+  "Progress is not linear. Trust the process, adjust the plan, and keep showing up.",
+  "Clarity comes from motion, not waiting. Ship something small today and learn from the real world.",
+  "You do not need permission to begin. Start messy, iterate fast, and let momentum be your mentor.",
+];
+
+function pickRandomQuote(): string {
+  return QUOTES[Math.floor(Math.random() * QUOTES.length)]!;
+}
 
 export default function Home() {
+  const [quote, setQuote] = useState<string | null>(null);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex min-h-full flex-1 items-center justify-center bg-zinc-950 px-4 py-16 font-sans">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(120,119,198,0.25),transparent)]" />
+      <article className="relative w-full max-w-md rounded-2xl border border-zinc-800/80 bg-zinc-900/70 p-8 shadow-2xl shadow-black/40 ring-1 ring-white/5 backdrop-blur-md">
+        <header className="mb-8 text-center">
+          <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
+            AI Quote Generator
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-2 text-sm text-zinc-500">
+            Motivation on demand — tap generate for a fresh line.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        </header>
+
+        <blockquote className="mb-8 min-h-[5.5rem] rounded-xl border border-zinc-800/60 bg-zinc-950/50 px-5 py-4 text-center">
+          <p className="text-base leading-relaxed text-zinc-200">
+            {quote ?? (
+              <span className="text-zinc-500 italic">
+                Press Generate Quote to see your first message.
+              </span>
+            )}
+          </p>
+        </blockquote>
+
+        <button
+          type="button"
+          onClick={() => setQuote(pickRandomQuote())}
+          className="w-full rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-violet-950/40 transition hover:from-violet-500 hover:to-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 active:scale-[0.98]"
+        >
+          Generate Quote
+        </button>
+      </article>
     </div>
   );
 }
